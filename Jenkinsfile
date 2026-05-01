@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_TAG = "${BUILD_NUMBER}"
+        TAG = "${BUILD_NUMBER}"
     }
 
     stages {
@@ -13,9 +13,9 @@ pipeline {
             }
         }
 
-        stage('Build Docker Image') {
+        stage('Build Image') {
             steps {
-                bat "docker build -f Dockerfile.flask -t bluegreen-app:%IMAGE_TAG% ."
+                bat "docker build -f Dockerfile.flask -t bluegreen-app:%TAG% ."
             }
         }
 
@@ -23,7 +23,7 @@ pipeline {
             steps {
                 bat """
 set KUBECONFIG=C:\\Users\\mailt\\.kube\\config
-kubectl set image deployment/green-app green-container=bluegreen-app:%IMAGE_TAG%
+kubectl set image deployment/green-app bluegreen-container=bluegreen-app:%TAG%
 kubectl rollout restart deployment green-app
 """
             }
