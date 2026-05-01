@@ -3,28 +3,35 @@ pipeline {
 
     stages {
 
-        stage('Build Green Image') {
+        stage('Checkout Code') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build Docker Image') {
             steps {
                 bat 'docker build -f Dockerfile.flask -t bluegreen-app:v2 .'
             }
         }
 
-        stage('Load Image to Minikube') {
-            steps {
-                bat 'minikube image load bluegreen-app:v2'
-            }
-        }
-
         stage('Deploy Green') {
             steps {
-                bat 'kubectl apply -f green-deployment.yaml'
+                bat '''
+set KUBECONFIG=C:\\Users\\mailt\\.kube\\config
+kubectl apply -f green-deployment.yaml --validate=false
+kubectl rollout restart deployment green-app
+'''
             }
         }
+    }
 
-        stage('Switch Traffic') {
-            steps {
-                bat 'kubectl patch service bluegreen-service --type merge -p "{\\"spec\\":{\\"selector\\":{\\"app\\":\\"bluegreen\\",\\"version\\":\\"green\\"}}}"'
-            }
+    post {
+        success {
+            echo 'Deployment Successful'
+        }
+        failure {
+            echo 'Deployment Failed'
         }
     }
 }

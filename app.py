@@ -11,7 +11,7 @@ html_page = """
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blue-Green Deployment</title>
+<title>Blue-Green Deployment 123</title>
 <style>
 body{
     margin:0;
@@ -66,8 +66,8 @@ button:hover{
 
 <div class="card">
     <div class="badge">{{ version }}</div>
-    <h1>Blue-Green Deployment</h1>
-    <p>Automated CI/CD using Jenkins, Docker & Kubernetes</p>
+    <h1>Blue-Green Deployment 123</h1>
+    <p>Automated CI/CD using Jenkins 1, Docker & Kubernetes</p>
     <button onclick="location.reload()">Refresh</button>
 </div>
 
