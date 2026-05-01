@@ -67,8 +67,6 @@ button:hover{
 <div class="card">
     <div class="badge">{{ version }}</div>
     <h1>Blue-Green Deployment 123</h1>
-    <p>Automated CI/CD using Jenkins, Docker & Kubernetes</p>
-    <p>Automated CI/CD using Jenkins, Docker & Kubernetes</p>
     <button onclick="location.reload()">Refresh</button>
 </div>
 
